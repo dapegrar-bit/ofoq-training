@@ -16,3 +16,5 @@ services:
       - {key: ADMIN_EMAIL, sync: false}
       - {key: ADMIN_PASSWORD, sync: false}
       - {key: BANK_INSTRUCTIONS, sync: false}
+      - {key: RESEND_API_KEY, sync: false}
+      - {key: MAIL_FROM, sync: false}
