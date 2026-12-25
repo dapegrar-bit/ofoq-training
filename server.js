@@ -67,6 +67,6 @@ require('./features')({app,q,db,esc,send,field,auth,admin,slow,fail,log});
 app.use((e,req,res,next)=>{const code=e.status||(e.name==='MulterError'?400:500);if(code===500)console.error(e.message);res.status(code).send(page(req,'تنبيه',`<p class="note">${e.show?esc(e.message):'تعذر تنفيذ الطلب'}</p>`))});
 
 (async()=>{await db.query(fs.readFileSync('schema.sql','utf8'));const{ADMIN_EMAIL:e,ADMIN_PASSWORD:p}=process.env;
- if(e&&p?.length>=12)await q("insert into users(name,email,phone,pass,role) values('المدير',$1,'-',$2,'admin') on conflict do nothing",[e.toLowerCase(),hash(p)]);
+ if (e?.trim() && p?.length >= 12) {   await q(     `INSERT INTO users(name,email,phone,pass,role)      VALUES('المدير',$1,'-',$2,'admin')      ON CONFLICT (email) DO UPDATE      SET pass = EXCLUDED.pass      WHERE users.role = 'admin'`,     [e.trim().toLowerCase(), hash(p)]   );   console.log('Admin account initialization completed'); } else {   console.warn('Admin credentials missing or password too short'); }
  if(process.env.SEED==='1'&&process.env.NODE_ENV!=='production'&&!(await q('select 1 from courses'))[0])await q("insert into courses(title,summary,price,hours,seats) values('[تجريبي] إدارة المشاريع','بيانات معاينة',750,12,20),('[تجريبي] تحليل البيانات','بيانات معاينة',900,16,15)");
  app.listen(process.env.PORT||3000,()=>console.log('ready'))})();
