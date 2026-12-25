@@ -21,3 +21,5 @@ alter table users add column if not exists profile_complete boolean not null def
 create table if not exists course_art(course_id int references courses on delete cascade,kind text check(kind in ('cover','logo')),data bytea not null,mime text not null,primary key(course_id,kind));
 create table if not exists news(id serial primary key,title text not null,summary text not null,source text not null,url text not null,created timestamptz default now());
 create table if not exists site_settings(key text primary key,value text not null);
+
+alter table users add column if not exists account_state text not null default 'active';
