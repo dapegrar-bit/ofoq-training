@@ -1,0 +1,3 @@
+{"name":"ofoq","version":"1.0.0","private":true,"engines":{"node":">=20"},
+"scripts":{"start":"node server.js","test":"node test/flow.js"},
+"dependencies":{"exceljs":"^4.4.0","express":"^5.1.0","express-rate-limit":"^7.5.0","multer":"^2.0.2","pg":"^8.16.0"}}
