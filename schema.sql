@@ -23,3 +23,5 @@ create table if not exists news(id serial primary key,title text not null,summar
 create table if not exists site_settings(key text primary key,value text not null);
 
 alter table users add column if not exists account_state text not null default 'active';
+
+create table if not exists login_otp(user_id int primary key references users on delete cascade,token text unique not null,salt text not null,digest text not null,email text not null,pass_snapshot text not null,target text not null,expires timestamptz not null,sent_at timestamptz not null default now(),attempts int not null default 0);
