@@ -1,18 +1,30 @@
-# الخطط المجانية للتجربة فقط؛ راجع حدودها قبل أي استخدام حقيقي
 databases:
-  - name: ofoq-db
-    plan: free
+  - name: ofoq-training-db
+    plan: 0.1c-256mb
+    region: frankfurt
+    ipAllowList: []
 services:
   - type: web
-    name: ofoq
-    runtime: node
-    plan: free
-    buildCommand: npm install --omit=dev
-    startCommand: npm start
+    name: ofoq-training
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
     healthCheckPath: /health
+    autoDeployTrigger: commit
     envVars:
-      - {key: NODE_ENV, value: production}
-      - {key: DATABASE_URL, fromDatabase: {name: ofoq-db, property: connectionString}}
-      - {key: ADMIN_EMAIL, sync: false}
-      - {key: ADMIN_PASSWORD, sync: false}
-      - {key: BANK_INSTRUCTIONS, sync: false}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ofoq-training-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: سمية مقلد
+      - key: APP_ENV
+        value: production
