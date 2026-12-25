@@ -12,3 +12,12 @@ create table if not exists attendance(lecture_id int references lectures,user_id
 create table if not exists questions(id serial primary key,course_id int not null references courses,kind text not null check(kind in('pre','post')),body text not null,options text[] not null,correct int not null);
 create table if not exists attempts(user_id int references users,course_id int references courses,kind text,score int not null,total int not null,primary key(user_id,course_id,kind));
 create table if not exists certificates(code text primary key,user_id int not null references users,course_id int not null references courses,issue_no int not null,request_key uuid unique not null,at timestamptz default now(),unique(user_id,course_id,issue_no));
+
+alter table users add column if not exists identity_enc text;
+alter table users add column if not exists stage text;
+alter table users add column if not exists city text;
+alter table users add column if not exists occupation text;
+alter table users add column if not exists profile_complete boolean not null default false;
+create table if not exists course_art(course_id int references courses on delete cascade,kind text check(kind in ('cover','logo')),data bytea not null,mime text not null,primary key(course_id,kind));
+create table if not exists news(id serial primary key,title text not null,summary text not null,source text not null,url text not null,created timestamptz default now());
+create table if not exists site_settings(key text primary key,value text not null);

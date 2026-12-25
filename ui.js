@@ -1,0 +1,10 @@
+const crypto=require('crypto');
+const stages=['رياض الأطفال','الابتدائية','المتوسطة','الثانوية','غير ذلك'];
+const stageField=()=>`<label>المرحلة التعليمية<select name="stage" required><option value="">اختر المرحلة</option>${stages.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+const paths={wallet:'M3 6h18v14H3z M16 12h5',book:'M3 4h8v16H3z M13 4h8v16h-8z',plus:'M12 4v16 M4 12h16',bank:'M3 9l9-6 9 6 M5 10v9 M12 10v9 M19 10v9 M3 21h18',news:'M4 4h16v16H4z M7 8h10 M7 12h10 M7 16h6',user:'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M4 21v-3a8 8 0 0 1 16 0v3',award:'M12 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M8 16l-2 6 6-3 6 3-2-6',route:'M4 4h5v5H4z M15 15h5v5h-5z M9 6h8v9 M6 9v8h9'};
+const icon=k=>`<svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]||paths.route}"/></svg>`;
+const tiles=items=>`<div class="tiles">${items.map(([url,label,k])=>`<a class="tile" href="${url}">${icon(k)}<span>${label}</span></a>`).join('')}</div>`;
+const courseArt=c=>`<div class="course-art"><img src="/art/${Number(c.id)}/cover" alt="" class="course-cover"><img src="/art/${Number(c.id)}/logo" alt="" class="course-logo"></div>`;
+function encryptIdentity(v){const key=Buffer.from(process.env.IDENTITY_KEY||'','hex');if(key.length!==32)throw Object.assign(new Error('يجب ضبط مفتاح حماية الهوية لدى مسؤول المنصة'),{status:503,show:true});const iv=crypto.randomBytes(12),cipher=crypto.createCipheriv('aes-256-gcm',key,iv);const data=Buffer.concat([cipher.update(v,'utf8'),cipher.final()]);return [iv,cipher.getAuthTag(),data].map(b=>b.toString('hex')).join(':')}
+const journey=o=>`<ol class="journey">${[['التسجيل',true],['إرفاق الإيصال',true],['اعتماد الدفع',o.status==='approved'],['بدء التدريب',o.started],['إكمال التدريب',o.certified],['أداء الاختبار البعدي',o.tested],['الشهادة',o.certified]].map(([x,d])=>`<li class="${d?'done':''}">${x}</li>`).join('')}</ol>`;
+module.exports={tiles,courseArt,stageField,stages,encryptIdentity,journey};

@@ -3,7 +3,7 @@ const assert=require('assert'),B=process.env.BASE||'http://localhost:3000';
 const call=(p,c,body,origin=B)=>fetch(B+p,{method:body?'POST':'GET',redirect:'manual',headers:{origin,cookie:c||''},body});
 const form=o=>new URLSearchParams(o),cookie=r=>r.headers.get('set-cookie').split(';')[0];
 (async()=>{const id=Date.now();
- const reg=async n=>cookie(await call('/register','',form({name:'متدرب',email:n+id+'@test.sa',phone:'0500000000',password:'test-password-1'})));
+ const reg=async n=>{const c=cookie(await call('/register','',form({name:'متدرب',email:n+id+'@test.sa',phone:'0500000000',password:'test-password-1',identity:'1234567890',stage:'الابتدائية'})));await call('/profile',c,form({city:'جدة',occupation:'معلم'}));return c};
  const u=await reg('a'),v=await reg('b');
  const a=cookie(await call('/login','',form({email:process.env.ADMIN_EMAIL,password:process.env.ADMIN_PASSWORD})));
  const order=(c,data)=>{const f=new FormData();f.set('bank_ref','REF'+id);f.set('amount','750');f.set('receipt',new Blob([data]),'r.pdf');return call('/course/1/order',c,f)};
