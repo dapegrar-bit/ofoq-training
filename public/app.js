@@ -21,3 +21,5 @@ const hero=document.querySelector('.hero');if(!hero||matchMedia('(prefers-reduce
 const c=document.createElement('canvas');c.className='rain';c.setAttribute('aria-hidden','true');hero.prepend(c);const x=c.getContext('2d');let y=[];
 const size=()=>{c.width=hero.clientWidth;c.height=hero.clientHeight;y=Array.from({length:Math.ceil(c.width/22)},()=>Math.random()*c.height)};size();addEventListener('resize',size);
 setInterval(()=>{if(document.hidden)return;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';x.fillStyle='#ffd1ec';x.font='14px monospace';y.forEach((v,i)=>{x.fillText(Math.random()*10|0,i*22,v);y[i]=v>c.height&&Math.random()>.95?0:v+18})},90)})})();
+
+addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='/chat.js';document.body.append(s)});
