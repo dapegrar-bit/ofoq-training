@@ -1,4 +1,12 @@
-module.exports=({app,q,send})=>{
+module.exports=({app,q,send,auth,admin,esc})=>{
+const sheet=(path,guard,title,heads,sql,mine)=>app.get(path,guard,async(req,res)=>{const r=await q(sql,mine?[req.user.id]:[]);send(req,res,title,`<h1>${title}</h1><div class="scroll"><table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${r.map(x=>`<tr>${Object.values(x).map(v=>`<td>${esc(v instanceof Date?v.toLocaleString('ar-SA-u-ca-gregory',{timeZone:'Asia/Riyadh'}):v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${heads.length}">لا توجد بيانات بعد</td></tr>`}</table></div>`)});
+const mineCourses="join orders o on o.course_id=c.id and o.status='approved' and o.user_id=$1";
+sheet('/my/lectures',auth,'محاضراتي',['الدورات','العنوان','الموعد','الحضور'],`select c.title,l.title lecture,l.starts,case when a.user_id is null then '—' else '✓' end p from lectures l join courses c on c.id=l.course_id ${mineCourses} left join attendance a on a.lecture_id=l.id and a.user_id=$1 order by l.starts`,true);
+sheet('/my/results',auth,'نتائجي',['الدورات','الاختبار','النتيجة'],"select c.title,case t.kind when 'pre' then 'قبلي' else 'بعدي' end k,t.score||'/'||t.total r from attempts t join courses c on c.id=t.course_id where t.user_id=$1",true);
+sheet('/admin/reports',admin,'التقارير',['الدورات','مقاعد معتمدة','الإيرادات'],"select c.title,count(o.id),coalesce(sum(o.amount),0) from courses c left join orders o on o.course_id=c.id and o.status='approved' group by c.id order by c.id");
+sheet('/admin/certificates',admin,'الشهادات',['المتدرب','الدورات','الإصدار','التاريخ'],"select u.name,c.title,z.issue_no,z.at from certificates z join users u on u.id=z.user_id join courses c on c.id=z.course_id order by z.at desc limit 200");
+sheet('/admin/audit',admin,'سجل العمليات',['الاسم','الإجراء','التاريخ'],"select u.name,a.action,a.at from audit a left join users u on u.id=a.user_id order by a.id desc limit 200");
+app.get('/my/support',auth,(req,res)=>send(req,res,'الدعم',`<h1>الدعم</h1><div class="grid"><article><h2><a href="/faq">الأسئلة</a></h2></article><article><h2><a href="/payments">المدفوعات</a></h2></article><article><h2><a href="/profile">ملفي الشخصي</a></h2></article></div>`));
 const L=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
 const head=(a,e,sa,se)=>`<section class="band"><h1>${L(a,e)}</h1><p>${L(sa,se)}</p></section>`;
 const cards=l=>`<div class="grid">${l.map(([a,e,sa,se],i)=>`<article><b class="num">0${i+1}</b><h2>${L(a,e)}</h2><p>${L(sa,se)}</p></article>`).join('')}</div>`;

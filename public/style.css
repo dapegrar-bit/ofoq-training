@@ -45,7 +45,6 @@ footer{padding:1.4rem;text-align:center;white-space:pre-wrap;font-size:.85rem;ba
 
 :root{--bg:#eef3fb;--line:#d3ddf0;color-scheme:light}
 :root[data-theme=dark]{--bg:#050816;--surface:#0d1430;--text:#e8f4ff;--muted:#9db0d0;--line:#1f3160;--link:#22d3ee;--soft:#121c40;color-scheme:dark}
-body{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 100%,var(--bg);background-attachment:fixed}
 header{margin:0;border-radius:0;border-bottom:2px solid var(--cyan);box-shadow:0 4px 24px #22d3ee33}
 .ni{width:18px;height:18px;margin-inline-end:.35rem;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 header .tool{background:none;border:1px solid var(--cyan);padding:.25rem .7rem;margin:0}
@@ -59,3 +58,9 @@ button,.btn{border-radius:4px;border-start-start-radius:14px;border-end-end-radi
 summary{cursor:pointer;font-weight:700}.orb{display:none}
 html[lang=ar] .en,html[lang=en] .ar,html:not([lang=en]) .en{display:none}
 @media(max-width:700px){header nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav a,nav button{white-space:nowrap}}
+
+:root{--navy:#1b0a4a;--violet:#7b2ff7;--blue:#0066ff;--cyan:#00d4ff;--gold:#ffc400;--pink:#ff2e93;--grad:linear-gradient(115deg,#7b2ff7,#ff2e93 60%,#ff8a00)}
+body{background:radial-gradient(circle at 100% 0,#ff2e9322,transparent 40%),radial-gradient(circle at 0 60%,#00d4ff26,transparent 40%),var(--bg);font-family:'DINBold','IBM Plex Sans Arabic',Tahoma,sans-serif}
+.hero,.hero.ai,.band{background:linear-gradient(120deg,#3a0ca3,#7b2ff7 45%,#ff2e93);border:0}
+article:nth-child(4n+1){background:linear-gradient(90deg,#ff2e93,#ff8a00) top/100% 6px no-repeat,var(--surface)}article:nth-child(4n+2){background:linear-gradient(90deg,#00d4ff,#0066ff) top/100% 6px no-repeat,var(--surface)}
+.sub{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}.sub a{background:var(--soft);color:var(--text);text-decoration:none;border-radius:99px}.sub a.on,.sub a:hover{background:var(--grad);color:#fff}

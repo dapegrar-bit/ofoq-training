@@ -10,7 +10,11 @@ const items=[...nav.querySelectorAll('a,button')].map(e=>[e,e.textContent.trim()
 const label=()=>items.forEach(([e,t])=>{e.textContent=lang==='en'&&en[t]||t;const d=P[e.getAttribute('href')];if(d)e.insertAdjacentHTML('afterbegin',`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`)});
 const btn=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='tool';const draw=()=>b.textContent=text();b.onclick=()=>{fn();apply();label();draw()};draw();nav.append(b)};
 btn(()=>theme==='dark'?'☀ نهاري':'☾ ليلي',()=>set('theme',theme=theme==='dark'?'light':'dark'));
-btn(()=>lang==='ar'?'EN':'ع',()=>set('lang',lang=lang==='ar'?'en':'ar'));label();
+btn(()=>lang==='ar'?'EN':'ع',()=>{set('lang',lang=lang==='ar'?'en':'ar');location.reload()});label();
+const path=location.pathname,link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;if(h===path)a.className='on';return a};
+const side=document.querySelector('aside');if(side)for(const[h,t]of[['/admin/reports','التقارير'],['/admin/certificates','الشهادات'],['/admin/audit','سجل العمليات']])side.append(link(h,t));
+if(/^\/(dashboard|my|profile|payments|certificates|journey)/.test(path)){const n=document.createElement('nav');n.className='sub';for(const[h,t]of[['/dashboard','لوحة التحكم'],['/my-courses','دوراتي التدريبية'],['/my/lectures','محاضراتي'],['/my/results','نتائجي'],['/payments','المدفوعات'],['/certificates','شهاداتي'],['/profile','ملفي الشخصي'],['/my/support','الدعم']])n.append(link(h,t));document.querySelector('main').prepend(n)}
+if(lang==='en'){const E=window.EN,T=v=>{const k=v.trim();return E[k]?v.replace(k,E[k]):v};const w=document.createTreeWalker(document.body,4);let t;while(t=w.nextNode())t.nodeValue=T(t.nodeValue);for(const el of document.querySelectorAll('[placeholder],[aria-label]'))for(const a of['placeholder','aria-label'])if(el.hasAttribute(a))el.setAttribute(a,T(el.getAttribute(a)));document.title=document.title.split(' | ').map(T).join(' | ')}
 const hero=document.querySelector('.hero');if(!hero||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const c=document.createElement('canvas');c.className='rain';c.setAttribute('aria-hidden','true');hero.prepend(c);const x=c.getContext('2d');let y=[];
 const size=()=>{c.width=hero.clientWidth;c.height=hero.clientHeight;y=Array.from({length:Math.ceil(c.width/22)},()=>Math.random()*c.height)};size();addEventListener('resize',size);
