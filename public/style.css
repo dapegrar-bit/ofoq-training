@@ -62,9 +62,9 @@ summary{cursor:pointer}html[lang=ar] .en,html[lang=en] .ar,html:not([lang=en]) .
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}.chips button{font-size:.8rem;padding:.2rem .7rem;margin:0}
 .pulse{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.2rem}.pulse a{padding:1rem 1.3rem;border-radius:22px;background:var(--grad);color:#fff;text-decoration:none}.pulse b{display:block;font-size:2.6rem}
 
-.bot,.bot:hover{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;width:92px;height:100px;margin:0;padding:8px;border-radius:30px;background:linear-gradient(160deg,#d5fbee,#9fe6d3);color:#12463c;box-shadow:0 12px 28px #0b3b3055;animation:float 3s ease-in-out infinite}
-.bot::before,.bot::after{content:"";position:absolute;top:-8px;width:22px;height:22px;border-radius:50%;background:#9fe6d3;left:14px}.bot::after{left:auto;right:14px}
-.face{position:relative;display:block;height:60px;border-radius:20px;background:#0f4a44}.face i{position:absolute;top:16px;left:18px;width:10px;height:15px;border-radius:50%;background:#ffd54a;box-shadow:0 0 10px #ffd54a;animation:blink 4s infinite}.face i+i{left:auto;right:18px}
+.bot,.bot:hover{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;width:92px;height:100px;margin:0;padding:8px;border-radius:30px;background:linear-gradient(160deg,#7b2ff7,#ff2e93);color:#fff;box-shadow:0 12px 28px #7b2ff766;animation:float 3s ease-in-out infinite}
+.bot::before,.bot::after{content:"";position:absolute;top:-8px;width:22px;height:22px;border-radius:50%;background:#ff2e93;left:14px}.bot::after{left:auto;right:14px}
+.face{position:relative;display:block;height:60px;border-radius:20px;background:#24084a}.face i{position:absolute;top:16px;left:18px;width:10px;height:15px;border-radius:50%;background:#ffd54a;box-shadow:0 0 10px #ffd54a;animation:blink 4s infinite}.face i+i{left:auto;right:18px}
 .face u{position:absolute;bottom:9px;left:50%;width:24px;height:9px;translate:-50%;border-bottom:3px solid #fff;border-radius:0 0 50% 50%}.bot.sad .face u{border:0;border-top:3px solid #fff;border-radius:50% 50% 0 0}
 .bot .name{display:block;font-size:.85rem;line-height:1.6}.bot em{position:absolute;top:-10px;right:-6px;min-width:26px;border-radius:99px;background:#d92d45;color:#fff;border:2px solid #fff;font-style:normal}.bot em[hidden]{display:none}
 @keyframes float{50%{translate:0 -7px}}@keyframes blink{45%,49%{scale:1 1}47%{scale:1 .1}}
