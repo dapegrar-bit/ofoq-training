@@ -81,6 +81,7 @@ app.post('/admin/review/:id',admin,async(req,res)=>{const id=parseInt(req.params
  res.redirect('/admin/orders')});
 require('./features')({app,q,db,esc,send,field,auth,admin,slow,fail,log,complete});
 const homeLayout=require('./management')({app,q,esc,send,field,admin,fail,log,stages,encryptIdentity,hash,db});
+require('./calendar')({app,q,send,auth,admin,esc});
 require('./support')({app,q,send,auth,admin,esc,fail});
 require('./site')({app,q,send,auth,admin,esc});
 require('./upgrade')({app,q,db,esc,send,field,auth,admin,fail,complete,tiles,courseArt,stageField,stages,encryptIdentity,homeLayout,upload,sniff,log});
